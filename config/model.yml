@@ -1,0 +1,18 @@
+d_model: 144
+encoder_layers: 4
+decoder_layers: 2
+heads: 4
+ff: 384
+dropout: 0.1
+max_tokens: 12
+variants:                      # trained once each; same data, same seed
+  mha: {kv_heads: 4}           # every query head has its own keys and values
+  gqa: {kv_heads: 1}           # all query heads share one key/value head (multi-query)
+train:
+  epochs: 12
+  batch: 32
+  lr: 0.0015
+  warmup_steps: 300
+  ctc_weight: 0.3
+  spec_augment: {freq_masks: 2, freq_width: 6, time_masks: 2, time_width: 12}
+  threads: 2

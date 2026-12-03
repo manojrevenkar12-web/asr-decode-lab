@@ -1,0 +1,32 @@
+[project]
+name = "asr-decode-lab"
+version = "1.0.0"
+description = "A small transformer speech recogniser, and every inference optimisation measured for speed and identical transcripts"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Manoj Kumar Prakash" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pyyaml>=6", "torch>=2.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML"]
+
+[project.scripts]
+adl = "adl.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

@@ -1,0 +1,21 @@
+threads: 1
+decoders:                      # what each decoder does differently from the one above it
+  - {name: recompute, label: "Greedy, recompute the whole prefix each step", kv_cache: false, attention: manual, speculative: false}
+  - {name: kv_cache, label: "Greedy with a KV cache", kv_cache: true, attention: manual, speculative: false}
+  - {name: flash, label: "KV cache + fused attention (scaled_dot_product_attention)", kv_cache: true, attention: sdpa, speculative: false}
+  - {name: speculative, label: "KV cache + fused attention + speculative decoding (CTC draft)", kv_cache: true, attention: sdpa, speculative: true}
+batching:
+  arrival_rates: [20, 60, 120, 160]   # requests per second; the last is more than one-at-a-time serving keeps up with on one thread
+  requests: 300
+  window_ms: 15
+  max_batch: 16
+length_sweep:                  # recompute vs KV cache as the output grows (fresh weights, same shape as the GQA model)
+  tokens: [8, 16, 32, 64, 128, 256]
+  memory_frames: 100           # about 4 s of audio after 4x subsampling
+  repeats: 5
+gates:                         # fixed before the held-out run; changed once on development, see docs/adr/0005
+  identical_transcripts: 1.0   # every optimisation must give the plain decoder's transcript
+  min_speedup: 1.0             # and be faster than the decoder above it ...
+  kv_cache_tokens: 64          # ... except the KV cache, gated at an output length where a cache should matter
+  min_total_speedup: 1.5       # all optimisations together against the plain decoder
+  gqa_max_der_increase: 0.01   # shared KV heads may cost at most 1 point of digit error rate

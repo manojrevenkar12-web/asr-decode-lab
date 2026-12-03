@@ -1,0 +1,34 @@
+:root {
+  --page: #f2f2f4;
+  --panel: #ffffff;
+  --rule: #d4d4da;
+  --ink: #17171c;
+  --ink-muted: #55556a;
+  /* tokens the decoder accepted from the CTC draft in one pass, and tokens it had to generate */
+  --accepted: #1d6fa5;
+  --accepted-soft: #dce9f4;
+  --generated: #b45309;
+  --generated-soft: #f6e6d3;
+  /* the two serving policies (validated: scripts/validate_palette.js, light, surface #ffffff) */
+  --one: #b45309;
+  --batched: #1d6fa5;
+  --pass: #1f7a4d;
+  --fail: #b42318;
+  --focus: #1d6fa5;
+  --font: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  --step-3: 2.4rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --radius: 6px;
+  --dur-quick: 180ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}

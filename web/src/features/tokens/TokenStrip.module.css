@@ -1,0 +1,91 @@
+.wrap {
+  display: grid;
+  gap: var(--space-4);
+}
+.pick {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.pick button {
+  font: inherit;
+  font-size: var(--step--1);
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.pick button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--panel);
+}
+.row {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--space-3);
+  align-items: center;
+}
+.who {
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+.tiles {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.tile {
+  width: 2.6rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: var(--page);
+  color: var(--ink);
+}
+.accepted {
+  background: var(--accepted-soft);
+  color: var(--accepted);
+  box-shadow: inset 0 -3px 0 var(--accepted);
+}
+.generated {
+  background: var(--generated-soft);
+  color: var(--generated);
+  box-shadow: inset 0 -3px 0 var(--generated);
+}
+.wrong {
+  text-decoration: underline wavy var(--fail);
+  text-underline-offset: 6px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sw {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .tile {
+    width: 2rem;
+    height: 2.6rem;
+    font-size: 1.25rem;
+  }
+}

@@ -1,0 +1,136 @@
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+.title {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+.sub {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+.toggle {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.toggle button {
+  font: inherit;
+  font-size: var(--step--1);
+  border: 0;
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--panel);
+}
+.toggle button:disabled {
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+.hero {
+  padding: var(--space-6) 0 var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+}
+.claim {
+  font-size: var(--step-3);
+  max-width: 24ch;
+  letter-spacing: -0.02em;
+}
+.lede {
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+}
+.card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+}
+.section {
+  padding-top: var(--space-6);
+}
+.section > h2 {
+  font-size: var(--step-2);
+  margin-bottom: var(--space-2);
+}
+.note {
+  color: var(--ink-muted);
+  margin-bottom: var(--space-4);
+}
+.gates {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+.gate {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+.gate > span:first-child {
+  white-space: nowrap;
+}
+.pass {
+  color: var(--pass);
+  font-weight: 700;
+}
+.fail {
+  color: var(--fail);
+  font-weight: 700;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+.figure .n {
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1;
+}
+.figure .l {
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+.limits {
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+@media (max-width: 720px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .page {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+  .claim {
+    font-size: var(--step-2);
+  }
+  .card {
+    padding: var(--space-4);
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "torch": "2.15.0+cu132",
+  "threads": 2,
+  "python": "3.13.18"
+ },
+ "threads": 2,
+ "variants": {
+  "mha": {
+   "seconds": 729.6703433990479,
+   "params": 1476439,
+   "steps": 2244
+  },
+  "gqa": {
+   "seconds": 698.4001333713531,
+   "params": 1351159,
+   "steps": 2244
+  }
+ }
+}

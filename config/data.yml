@@ -1,0 +1,21 @@
+# Free Spoken Digit Dataset: 3,000 recordings of digits 0-9 by 6 speakers, 8 kHz (CC BY-SA 4.0).
+source:
+  repo: https://github.com/Jakobovski/free-spoken-digit-dataset
+  commit: 26eb9aaf76e81b692f806f9140c2d2777410d7a1
+  dir: data/fsdd
+sample_rate: 8000
+speakers:
+  train: [george, jackson, lucas, nicolas, theo]   # development uses their unseen takes
+  heldout: [yweweler]          # a speaker the model never heard, run once
+seen_test_takes: [0, 1, 2, 3, 4]   # FSDD's own test takes: never used for training
+utterances:                    # digit strings, like a phone or card number read aloud
+  digits: [3, 7]
+  gap_ms: [50, 200]
+  snr_db: [12, 30]             # background noise
+  speed: [0.9, 1.1]            # speed perturbation (training only)
+  train: 6000
+  eval: 600
+features:
+  n_mels: 40
+  win_ms: 25
+  hop_ms: 10

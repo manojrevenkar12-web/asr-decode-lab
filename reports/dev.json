@@ -1,0 +1,509 @@
+{
+ "split": "dev",
+ "seeds": [
+  11,
+  12
+ ],
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "torch": "2.15.0+cu132",
+  "threads": 1,
+  "python": "3.13.18"
+ },
+ "main_set": "known speakers, unseen recordings",
+ "utterances": {
+  "known speakers, unseen recordings": 600
+ },
+ "quality": {
+  "known speakers, unseen recordings": {
+   "mha": 0.020388349514563107,
+   "gqa": 0.025889967637540454
+  }
+ },
+ "ladder": {
+  "mha": {
+   "known speakers, unseen recordings": [
+    {
+     "decoder": "recompute",
+     "label": "Greedy, recompute the whole prefix each step",
+     "identical": 1.0,
+     "der": 0.020388349514563107,
+     "ms_p50": 9.260195499791735,
+     "ms_p90": 12.980041199625703,
+     "ms_mean": 9.562482361681456,
+     "decoder_ms_mean": 5.510830756685816,
+     "decoder_passes_per_utt": 6.095,
+     "draft_acceptance": null
+    },
+    {
+     "decoder": "kv_cache",
+     "label": "Greedy with a KV cache",
+     "identical": 1.0,
+     "der": 0.020388349514563107,
+     "ms_p50": 8.528146000116976,
+     "ms_p90": 11.360927799978526,
+     "ms_mean": 8.650869071674,
+     "decoder_ms_mean": 4.868632176674812,
+     "decoder_passes_per_utt": 6.095,
+     "draft_acceptance": null
+    },
+    {
+     "decoder": "flash",
+     "label": "KV cache + fused attention (scaled_dot_product_attention)",
+     "identical": 1.0,
+     "der": 0.020388349514563107,
+     "ms_p50": 7.51866950031399,
+     "ms_p90": 9.702215000197612,
+     "ms_mean": 7.49415706000794,
+     "decoder_ms_mean": 4.028115638355605,
+     "decoder_passes_per_utt": 6.095,
+     "draft_acceptance": null
+    },
+    {
+     "decoder": "speculative",
+     "label": "KV cache + fused attention + speculative decoding (CTC draft)",
+     "identical": 1.0,
+     "der": 0.020388349514563107,
+     "ms_p50": 4.620675500063953,
+     "ms_p90": 6.255243499435892,
+     "ms_mean": 4.807193956674685,
+     "decoder_ms_mean": 1.2504455083095916,
+     "decoder_passes_per_utt": 1.2133333333333334,
+     "draft_acceptance": 0.944534021283457
+    }
+   ]
+  },
+  "gqa": {
+   "known speakers, unseen recordings": [
+    {
+     "decoder": "recompute",
+     "label": "Greedy, recompute the whole prefix each step",
+     "identical": 1.0,
+     "der": 0.025889967637540454,
+     "ms_p50": 8.785676500338013,
+     "ms_p90": 11.778418099493138,
+     "ms_mean": 8.927520118322718,
+     "decoder_ms_mean": 5.31651043500915,
+     "decoder_passes_per_utt": 6.13,
+     "draft_acceptance": null
+    },
+    {
+     "decoder": "kv_cache",
+     "label": "Greedy with a KV cache",
+     "identical": 1.0,
+     "der": 0.025889967637540454,
+     "ms_p50": 8.664150000186055,
+     "ms_p90": 11.455877200296527,
+     "ms_mean": 8.856431279985676,
+     "decoder_ms_mean": 5.1115509649889646,
+     "decoder_passes_per_utt": 6.13,
+     "draft_acceptance": null
+    },
+    {
+     "decoder": "flash",
+     "label": "KV cache + fused attention (scaled_dot_product_attention)",
+     "identical": 1.0,
+     "der": 0.025889967637540454,
+     "ms_p50": 8.245320500009257,
+     "ms_p90": 10.921737900298467,
+     "ms_mean": 8.364661730007962,
+     "decoder_ms_mean": 4.687871514990245,
+     "decoder_passes_per_utt": 6.13,
+     "draft_acceptance": null
+    },
+    {
+     "decoder": "speculative",
+     "label": "KV cache + fused attention + speculative decoding (CTC draft)",
+     "identical": 1.0,
+     "der": 0.025889967637540454,
+     "ms_p50": 4.790058500475425,
+     "ms_p90": 7.056075900072756,
+     "ms_mean": 5.063138781676268,
+     "decoder_ms_mean": 1.3664730866397197,
+     "decoder_passes_per_utt": 1.29,
+     "draft_acceptance": 0.938894277400582
+    }
+   ]
+  }
+ },
+ "kv_bytes_per_token": {
+  "mha": 2304,
+  "gqa": 576
+ },
+ "params": {
+  "mha": 1476439,
+  "gqa": 1351159
+ },
+ "serving": [
+  {
+   "rate": 20,
+   "policy": "one at a time",
+   "identical": 1.0,
+   "p50_ms": 8.476844458833899,
+   "p99_ms": 21.942072772477484,
+   "throughput_rps": 20.364543782544114,
+   "mean_batch": 1.0
+  },
+  {
+   "rate": 20,
+   "policy": "dynamic batching",
+   "identical": 1.0,
+   "p50_ms": 23.458797499770423,
+   "p99_ms": 37.72360357554308,
+   "throughput_rps": 20.343600017685308,
+   "mean_batch": 1.3513513513513513
+  },
+  {
+   "rate": 60,
+   "policy": "one at a time",
+   "identical": 1.0,
+   "p50_ms": 9.413622483888995,
+   "p99_ms": 28.039036038983596,
+   "throughput_rps": 60.91849388117475,
+   "mean_batch": 1.0
+  },
+  {
+   "rate": 60,
+   "policy": "dynamic batching",
+   "identical": 1.0,
+   "p50_ms": 25.69408268508999,
+   "p99_ms": 43.66308916806544,
+   "throughput_rps": 60.74250511345071,
+   "mean_batch": 1.9867549668874172
+  },
+  {
+   "rate": 120,
+   "policy": "one at a time",
+   "identical": 1.0,
+   "p50_ms": 101.08510788421098,
+   "p99_ms": 214.00505828768237,
+   "throughput_rps": 116.47447924700558,
+   "mean_batch": 1.0
+  },
+  {
+   "rate": 120,
+   "policy": "dynamic batching",
+   "identical": 1.0,
+   "p50_ms": 30.843620187608167,
+   "p99_ms": 99.77306801061405,
+   "throughput_rps": 120.9137332743504,
+   "mean_batch": 3.0927835051546393
+  },
+  {
+   "rate": 160,
+   "policy": "one at a time",
+   "identical": 1.0,
+   "p50_ms": 313.92684764895625,
+   "p99_ms": 642.0570458302635,
+   "throughput_rps": 120.13092752636643,
+   "mean_batch": 1.0
+  },
+  {
+   "rate": 160,
+   "policy": "dynamic batching",
+   "identical": 1.0,
+   "p50_ms": 41.51281697570015,
+   "p99_ms": 84.49952033718274,
+   "throughput_rps": 157.31164211801857,
+   "mean_batch": 4.545454545454546
+  }
+ ],
+ "length_sweep": [
+  {
+   "tokens": 8,
+   "recompute_ms": 9.254212999621814,
+   "cache_ms": 8.19499299996096,
+   "speedup": 1.1292520932801162,
+   "same_tokens": true
+  },
+  {
+   "tokens": 16,
+   "recompute_ms": 15.62623599966173,
+   "cache_ms": 12.961278000148013,
+   "speedup": 1.2056091999171135,
+   "same_tokens": true
+  },
+  {
+   "tokens": 32,
+   "recompute_ms": 50.49553199933143,
+   "cache_ms": 32.64248199957365,
+   "speedup": 1.5469268543976211,
+   "same_tokens": true
+  },
+  {
+   "tokens": 64,
+   "recompute_ms": 100.00068499994086,
+   "cache_ms": 51.701536999644304,
+   "speedup": 1.9341917243316933,
+   "same_tokens": true
+  },
+  {
+   "tokens": 128,
+   "recompute_ms": 263.99652899999637,
+   "cache_ms": 100.43132900045748,
+   "speedup": 2.628627258320895,
+   "same_tokens": true
+  },
+  {
+   "tokens": 256,
+   "recompute_ms": 830.7193499995265,
+   "cache_ms": 214.25769600045896,
+   "speedup": 3.877197251284486,
+   "same_tokens": true
+  }
+ ],
+ "examples": [
+  {
+   "reference": [
+    8,
+    4,
+    5,
+    9
+   ],
+   "heard": [
+    8,
+    4,
+    5,
+    9
+   ],
+   "draft_accepted": 4,
+   "draft_tokens": 4
+  },
+  {
+   "reference": [
+    6,
+    5,
+    0,
+    7,
+    7,
+    0,
+    7
+   ],
+   "heard": [
+    6,
+    5,
+    0,
+    7,
+    7,
+    0,
+    7
+   ],
+   "draft_accepted": 7,
+   "draft_tokens": 7
+  },
+  {
+   "reference": [
+    8,
+    0,
+    7,
+    7,
+    3,
+    2,
+    0
+   ],
+   "heard": [
+    8,
+    0,
+    7,
+    7,
+    3,
+    2,
+    0
+   ],
+   "draft_accepted": 7,
+   "draft_tokens": 7
+  },
+  {
+   "reference": [
+    8,
+    8,
+    2,
+    3,
+    1,
+    6
+   ],
+   "heard": [
+    8,
+    8,
+    2,
+    3,
+    1,
+    6
+   ],
+   "draft_accepted": 6,
+   "draft_tokens": 6
+  },
+  {
+   "reference": [
+    1,
+    0,
+    8,
+    1
+   ],
+   "heard": [
+    1,
+    0,
+    8,
+    1
+   ],
+   "draft_accepted": 4,
+   "draft_tokens": 4
+  },
+  {
+   "reference": [
+    3,
+    1,
+    1,
+    6,
+    4,
+    0,
+    7
+   ],
+   "heard": [
+    3,
+    1,
+    1,
+    6,
+    4,
+    0,
+    7
+   ],
+   "draft_accepted": 7,
+   "draft_tokens": 7
+  },
+  {
+   "reference": [
+    3,
+    7,
+    8,
+    1,
+    3
+   ],
+   "heard": [
+    3,
+    7,
+    8,
+    1,
+    3
+   ],
+   "draft_accepted": 5,
+   "draft_tokens": 5
+  },
+  {
+   "reference": [
+    4,
+    3,
+    6
+   ],
+   "heard": [
+    4,
+    3,
+    6
+   ],
+   "draft_accepted": 3,
+   "draft_tokens": 3
+  }
+ ],
+ "training": {
+  "resume_bit_exact": true,
+  "ddp_max_param_diff": 5.448702722787857e-06,
+  "param_update_max": 0.0001068115234375,
+  "ddp_tolerance": 1e-05,
+  "ddp_matches": true
+ },
+ "gates": {
+  "rows": [
+   {
+    "gate": "Greedy with a KV cache: same transcripts as the plain decoder",
+    "value": 1.0,
+    "limit": "= 100%",
+    "pass": true
+   },
+   {
+    "gate": "KV cache: faster than recompute at 64 generated tokens",
+    "value": 1.9341917243316933,
+    "limit": "> 1.0x",
+    "pass": true
+   },
+   {
+    "gate": "KV cache: same tokens as recompute at every length in the sweep",
+    "value": 1.0,
+    "limit": "= 100%",
+    "pass": true
+   },
+   {
+    "gate": "KV cache + fused attention (scaled_dot_product_attention): same transcripts as the plain decoder",
+    "value": 1.0,
+    "limit": "= 100%",
+    "pass": true
+   },
+   {
+    "gate": "KV cache + fused attention (scaled_dot_product_attention): faster than the step before",
+    "value": 1.0587913254415904,
+    "limit": "> 1.0x",
+    "pass": true
+   },
+   {
+    "gate": "KV cache + fused attention + speculative decoding (CTC draft): same transcripts as the plain decoder",
+    "value": 1.0,
+    "limit": "= 100%",
+    "pass": true
+   },
+   {
+    "gate": "KV cache + fused attention + speculative decoding (CTC draft): faster than the step before",
+    "value": 1.6520704034975413,
+    "limit": "> 1.0x",
+    "pass": true
+   },
+   {
+    "gate": "All optimisations together: faster than the plain decoder",
+    "value": 1.7632382802999245,
+    "limit": "> 1.5x",
+    "pass": true
+   },
+   {
+    "gate": "Dynamic batching at 20 req/s: same transcripts as batch size 1",
+    "value": 1.0,
+    "limit": "= 100%",
+    "pass": true
+   },
+   {
+    "gate": "Dynamic batching at 60 req/s: same transcripts as batch size 1",
+    "value": 1.0,
+    "limit": "= 100%",
+    "pass": true
+   },
+   {
+    "gate": "Dynamic batching at 120 req/s: same transcripts as batch size 1",
+    "value": 1.0,
+    "limit": "= 100%",
+    "pass": true
+   },
+   {
+    "gate": "Dynamic batching at 160 req/s: same transcripts as batch size 1",
+    "value": 1.0,
+    "limit": "= 100%",
+    "pass": true
+   },
+   {
+    "gate": "GQA (1 KV head) against MHA (4): digit error rate increase",
+    "value": 0.005501618122977347,
+    "limit": "\u2264 1%",
+    "pass": true
+   },
+   {
+    "gate": "Training: stop, save, resume gives bit-identical weights",
+    "value": 1.0,
+    "limit": "= 1",
+    "pass": true
+   },
+   {
+    "gate": "Training: two DDP ranks match one process",
+    "value": 5.448702722787857e-06,
+    "limit": "\u2264 1e-05",
+    "pass": true
+   }
+  ],
+  "pass": true
+ }
+}
