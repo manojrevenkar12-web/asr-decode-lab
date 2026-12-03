@@ -18,7 +18,7 @@ function Hero({ run }: { run: Run }) {
   return (
     <section className={s.hero} aria-labelledby="claim">
       <h1 id="claim" className={s.claim}>
-        {(first.ms_mean / last.ms_mean).toFixed(1)}× faster decoding, and {pct(last.identical, last.identical === 1 ? 0 : 1)} of transcripts unchanged.
+        {(first.ms_mean / last.ms_mean).toFixed(1)}× faster decoding, and {pct(last.identical, last.identical === 1 ? 0 : 1)} of transcripts unchanged at batch size 1.
       </h1>
       <p className={s.lede}>
         {ms(first.ms_mean)} per utterance with the plain decoder, {ms(last.ms_mean)} with a KV cache, fused attention and speculative decoding from the CTC head, on{" "}
