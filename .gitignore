@@ -8,5 +8,5 @@ web/dist/
 web/test-results/
 *.db
 out/
-data/
-models/
+/data/
+/models/
