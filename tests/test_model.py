@@ -1,6 +1,7 @@
 import torch
 
 from adl.decode.search import ctc_draft, digit_error_rate, edit_distance, greedy, speculative
+from adl.features import batch as pad_batch
 from adl.model.net import BOS, Recogniser, attend
 
 
@@ -53,3 +54,14 @@ def test_ctc_draft_collapses_repeats_and_drops_blanks(tiny) -> None:
 def test_digit_error_rate() -> None:
     assert edit_distance([1, 2, 3], [1, 3]) == 1
     assert digit_error_rate([[1, 2, 3], [4]], [[1, 2, 3], [5, 6]]) == 2 / 5
+
+
+def test_padding_does_not_change_the_encoding(tiny) -> None:
+    """A short utterance padded next to a long one must encode as it does alone (ADR 0006)."""
+    torch.manual_seed(1)
+    short, long = torch.randn(37, 40), torch.randn(90, 40)
+    with torch.no_grad():
+        alone, n = tiny.encode(*pad_batch([short]))
+        both, _ = tiny.encode(*pad_batch([short, long]))
+    k = int(n[0])
+    assert torch.allclose(alone[0, :k], both[0, :k], atol=1e-5)

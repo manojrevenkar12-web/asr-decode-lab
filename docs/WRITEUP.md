@@ -1,6 +1,6 @@
 # Six tokens is too short for a KV cache
 
-*Notes from building a small speech recogniser and measuring every inference optimisation on it. Numbers below are from the development split; the held-out speaker's numbers are in the [report](../REPORT.md).*
+*Notes from building a small speech recogniser and measuring every inference optimisation on it. Timing numbers below are from the development split; the held-out speaker's are in the [report](../REPORT.md).*
 
 The usual list of inference optimisations for transformer decoders (KV cache, grouped-query attention, fused attention, speculative decoding, dynamic batching) is easy to recite and easy to get subtly wrong. I wanted to know two things about each one on a real model: how much faster it makes decoding, and whether it changes a single transcript. A speed-up that changes the output is not an optimisation; it is a different model, and it should be evaluated as one.
 
@@ -47,7 +47,15 @@ Grouped-query attention with one key/value head shrinks the decoder's cache from
 
 ## Finding 5: dynamic batching is a trade, not a free win
 
-Requests arrive at random. One policy decodes each as it arrives; the other waits up to 15 ms to collect up to 16. Compute time is measured, not modelled. At light load batching only adds its waiting time to the median. Near and past the rate one-at-a-time serving can keep up with, the queue is what hurts. At 160 requests a second, one at a time manages 120 a second and its p99 climbs to 642 ms; dynamic batching keeps up (157 a second, batches of 4.5 on average) with a p99 of 84 ms. Batched decoding writes the same transcripts as batch size 1, which needs care with padding: the encoder masks padded frames, and finished sequences keep emitting EOS without changing anyone else's output.
+Requests arrive at random. One policy decodes each as it arrives; the other waits up to 15 ms to collect up to 16. Compute time is measured, not modelled. At light load batching only adds its waiting time to the median. Near and past the rate one-at-a-time serving can keep up with, the queue is what hurts. At 160 requests a second, one at a time manages 120 a second and its p99 climbs to 642 ms; dynamic batching keeps up (157 a second, batches of 4.5 on average) with a p99 of 84 ms. Batched decoding is supposed to write the same transcripts as batch size 1. On development it did. On the held-out speaker it did not, which is the next finding.
+
+## Finding 6: the held-out run caught a padding bug
+
+The held-out speaker ran once, and three gates failed: under dynamic batching, 1 transcript in 300 differed from batch size 1. Alone, the decoder preferred a final "7" over end-of-sequence by 0.08 in logit; padded next to a longer utterance, it preferred to stop. That is a near-tie, but the encoder output had moved by 0.095 at the last real frame, which is far more than rounding.
+
+The cause was the convolutional front end. Padding is zeros, but the first strided convolution turns zeros into ReLU(bias), which is not zero. The second convolution's kernel reaches one frame past the end of an utterance. At batch size 1 it reads zero padding; in a padded batch it read those values, and self-attention spread the change. On 200 development utterances the encoder output moved by up to 0.37 when padded. Development passed only because no near-tie happened to sit at the end of a string.
+
+The fix is two lines: zero every frame past the end after each convolution. The same 200 utterances now encode identically, with a difference of exactly 0.0, and a test pads a short utterance next to a long one and requires the same encoding. The held-out report keeps its three failures; running it again after a fix would make it a second development set. The lesson I would take to a production batching server is to test padding invariance directly rather than infer it from transcripts. Transcripts only show the bug when a near-tie happens to fall in the wrong place.
 
 ## Training that can be checked
 

@@ -149,6 +149,12 @@ Decoder KV cache per generated token: MHA 2,304 bytes, GQA 576 bytes.
 
 <!-- results:end -->
 
+## What the held-out run found
+
+The unseen speaker ran once. Every decoder kept every transcript at batch size 1, and the speed and GQA gates passed. Three gates failed: dynamic batching changed 1 of 300 transcripts. The cause was a padding leak in the convolutional front end: padded frames became ReLU(bias), and the second convolution read them at the end of shorter utterances. A near-tie at the last digit flipped. The fix zeroes padded frames after each convolution, and a test now requires a padded utterance to encode exactly as it does alone. The held-out report stays as it came out. Details: [ADR 0006](docs/adr/0006-mask-padding-between-convolutions.md).
+
+On digit strings a KV cache saves nothing (1.01×), because outputs end after about six tokens; the length sweep shows where it starts to pay. [ADR 0005](docs/adr/0005-gate-the-kv-cache-where-it-matters.md) explains the gate.
+
 ## How speculative decoding works here
 
 A joint CTC + attention model already contains a cheap draft: the CTC head's greedy transcript, which costs one matrix multiply over the encoder output. The decoder reads `[BOS] + draft` in one pass, which gives its own prediction after every draft prefix. It keeps the longest prefix where its prediction equals the draft, takes its own token at the first disagreement, and continues greedily from there, reusing the keys and values from that pass. Because acceptance is the decoder's own argmax, the transcript is the greedy one; the study checks that on every utterance.

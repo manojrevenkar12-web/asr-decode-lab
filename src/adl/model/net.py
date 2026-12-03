@@ -129,7 +129,15 @@ class Recogniser(nn.Module):
         return lens
 
     def encode(self, feats: torch.Tensor, lens: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        x = self.conv(feats.unsqueeze(1))  # (B, C, T/4, F/4)
+        # Zero every frame past an utterance's end after each convolution. Without this, the first convolution turns
+        # padding into ReLU(bias), the second reads it at the last real frames, and a padded batch encodes an
+        # utterance differently from batch size 1 (ADR 0006). At batch size 1 there is no padding, so nothing changes.
+        x = feats.unsqueeze(1)
+        n = lens
+        for i in (0, 2):
+            x = self.conv[i + 1](self.conv[i](x))
+            n = (n - 1) // 2 + 1
+            x = x * (torch.arange(x.shape[2])[None, :] < n[:, None])[:, None, :, None]
         b, c, t, f = x.shape
         x = self.proj(x.permute(0, 2, 1, 3).reshape(b, t, c * f))
         pos = torch.arange(t, dtype=torch.float32)[:, None]
